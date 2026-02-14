@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            themeVariables: {
+                primaryColor: '#3b82f6',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#00e5ff',
+                lineColor: '#00e5ff',
+                secondaryColor: '#1e293b',
+                tertiaryColor: '#0f172a'
+            }
+        });
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: sans-serif;
+            padding: 40px;
+        }
+
+        .container {
+            margin-bottom: 60px;
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 8px;
+            background: #1e293b;
+        }
+
+        h2 {
+            color: #00e5ff;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="arch-diagram">
+        <h2>1. High-Level System Architecture</h2>
+        <div class="mermaid">
+            graph TD
+            classDef frontend fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#fff;
+            classDef backend fill:#1e293b,stroke:#64748b,stroke-width:2px,color:#fff;
+            classDef ai fill:#312e81,stroke:#6366f1,stroke-width:2px,color:#fff;
+            classDef db fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#fff;
+
+            subgraph Userlines ["Frontline Interface"]
+            UI[React Dispatch HUD] ::: frontend
+            WS_Client[WebSocket Client] ::: frontend
+            end
+
+            subgraph Core_Engine ["Backend Infrastructure (Python/FastAPI)"]
+            API[API Gateway] ::: backend
+            Router[Triage Router] ::: backend
+            WS_Server[WebSocket Manager] ::: backend
+            end
+
+            subgraph Intelligence ["AI Processing Layer"]
+            STT[Speech-to-Text] ::: ai
+            NLP[Natural Language Engine] ::: ai
+            Sentiment[Acoustic/Sentiment Analysis] ::: ai
+            Risk[Risk Scoring Module] ::: ai
+            end
+
+            subgraph Data ["Persistence"]
+            DB[(SQLite Database)] ::: db
+            end
+
+            %% Connections
+            UI <-->|WebSocket Stream| API
+                API <-->|Orchestration| Router
+                    Router -->|Audio Data| STT
+                    Router -->|Text Analysis| NLP
+                    Router -->|Signal Data| Sentiment
+                    Router -->|Context| Risk
+                    Router -->|Store Result| DB
+                    WS_Server -->|Live JSON Push| UI
+        </div>
+    </div>
+
+    <div class="container" id="workflow-diagram">
+        <h2>2. Triage Logic Workflow</h2>
+        <div class="mermaid">
+            sequenceDiagram
+            participant User as Caller
+            participant HUD as Dispatcher HUD
+            participant WS as WebSocket API
+            participant AI as AI Engine
+            participant Logic as Triage Logic (Routing)
+
+            User->>WS: Voice Stream (Audio/Text Chunks)
+            activate WS
+            WS->>AI: 1. Transcribe & Normalize
+            AI-->>WS: Clean Text (Noise Filtered)
+
+            par Parallel Analysis
+            WS->>AI: 2a. Intent Classification (e.g., "Fire")
+            WS->>AI: 2b. Entity Extraction (Loc: "123 Main")
+            WS->>AI: 2c. Sentiment Analysis (Distress: High)
+            end
+
+            AI-->>Logic: 3. Raw Structured Data
+
+            activate Logic
+            Logic->>Logic: 4. Calculate PRIORITY (Low to Critical)
+            Logic->>Logic: 5. Assess RISKS (e.g., Weapon, Gas)
+            Logic->>Logic: 6. Determine ROUTING (Police/Fire/Amb)
+            Logic-->>WS: 7. Final Triage Packet
+            deactivate Logic
+
+            WS->>HUD: 8. Push Update (State Change)
+            deactivate WS
+
+            activate HUD
+            HUD->>HUD: 9. Flash "TARGET LOCKED"
+            HUD->>HUD: 10. Update Geo-Location
+            HUD->>HUD: 11. Populate Risk Stack
+            deactivate HUD
+        </div>
+    </div>
+</body>
+
+</html>

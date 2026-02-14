@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "title": "Active Shooter (School)",
+    "text": "There is an active shooter at Saint Mary's High School! repeat, multiple gunshots heard in the main hallway. He has a rifle. Getting reports of multiple students injured. We are in the library barricaded. Please hurry! He's trying to get in!",
+    "location": "SAINT MARY'S HIGH SCHOOL",
+    "risk": [
+      "ACTIVE_SHOOTER",
+      "SCHOOL_THREAT",
+      "MASS_CASUALTY"
+    ],
+    "coordinates": {
+      "lat": 34.0224,
+      "lng": -118.2851
+    }
+  },
+  {
+    "id": 2,
+    "title": "Downtown Fire (Market)",
+    "text": "Huge explosion and fire at the Grand Central Market downtown! The whole food court is in flames. There was a gas leak I think. People are trapped inside the smoke is thick black. We need fire trucks now! Structure is unstable.",
+    "location": "GRAND CENTRAL MARKET",
+    "risk": [
+      "FIRE_THREAT",
+      "EXPLOSION_RISK",
+      "STRUCTURAL_FAILURE"
+    ],
+    "coordinates": {
+      "lat": 34.0506,
+      "lng": -118.2488
+    }
+  },
+  {
+    "id": 3,
+    "title": "Medical (Griffith Park)",
+    "text": "I need help, my hiking partner just collapsed! We are on the Griffith Park Trails near the observatory. He's clutching his chest, I think it's a massive heart attack. He is not breathing! I'm starting CPR. Please send a heli or ambulance!",
+    "location": "GRIFFITH PARK TRAILS",
+    "risk": [
+      "CARDIAC_ARREST",
+      "REMOTE_LOCATION",
+      "CRITICAL_HEALTH"
+    ],
+    "coordinates": {
+      "lat": 34.1184,
+      "lng": -118.3004
+    }
+  },
+  {
+    "id": 4,
+    "title": "Traffic Crash (Koreatown)",
+    "text": "Major traffic accident at the intersection of Wilshire and Western! A bus colliding with two cars. Multiple people are hurt, one car is flipped over. There is gas leaking all over the road. Traffic is completely blocked. Send rescue!",
+    "location": "WILSHIRE & WESTERN",
+    "risk": [
+      "TRAFFIC_COLLISION",
+      "FUEL_LEAK",
+      "MULTIPLE_INJURIES"
+    ],
+    "coordinates": {
+      "lat": 34.0616,
+      "lng": -118.3087
+    }
+  },
+  {
+    "id": 5,
+    "title": "Hazmat Spill (Port of LA)",
+    "text": "This is the foreman at the Port of Los Angeles Terminal 4. We have a chemical spill from a container. It's a hazmat situation. Several workers are coughing up blood and collapsing. The fumes are spreading fast towards the water. We need a hazmat team immediately!",
+    "location": "PORT OF LOS ANGELES",
+    "risk": [
+      "HAZMAT_THREAT",
+      "CHEMICAL_EXPOSURE",
+      "ENVIRONMENTAL_RISK"
+    ],
+    "coordinates": {
+      "lat": 33.7360,
+      "lng": -118.2627
+    }
+  }
+]
